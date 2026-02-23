@@ -1,180 +1,96 @@
-# VisionTouch: Vision-Guided Robotic Pick-and-Place
+# VisionTouch: Robot Pick-and-Place with Visual Servoing
 
-<div align="center">
+VisionTouch is a robotic pick-and-place simulation environment built in PyBullet, featuring a Franka Emika Panda robot equipped with a wrist-mounted camera. It demonstrates high-precision grasping using **Image-Based Visual Servoing (IBVS)**.
 
-![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-red.svg)
-![PyBullet](https://img.shields.io/badge/PyBullet-3.2+-green.svg)
-![ROS2](https://img.shields.io/badge/ROS_2-Humble-orange.svg)
+The system uses camera feedback to continuously adjust the robot's end-effector velocity, ensuring accurate approaches to target objects even in the presence of localization noise or dynamic environments.
 
-**Vision Transformer–driven robotic pick-and-place using IBVS in a two-table PyBullet simulation, with optional ROS 2 / RViz visualization**
+## Features
 
-</div>
-
----
-
-## 🎯 Overview
-
-VisionTouch is an active perception system for a **Franka Emika Panda** (7-DOF + gripper). A **Vision Transformer** (GroundingDINO / DINOv2 / SAM) detects objects, **Image-Based Visual Servoing** centres the target in the camera, and a **state machine** executes the full pick-and-place sequence.
-
-### Pipeline
-
-```
-Camera → ViT Detector → IBVS Approach → Descend → Grasp → Lift → Move → Place
-```
-
-### Key Components
-
-| Component | Technology |
-|-----------|------------|
-| **Simulation** | PyBullet (240 Hz, 20 solver iters, cone friction) |
-| **Robot** | Franka Panda (7-DOF + parallel-jaw gripper) |
-| **Detection** | GroundingDINO (zero-shot) / DINOv2+MLP / SAM / GT |
-| **Camera** | Wrist-mounted (eye-in-hand) |
-| **Control** | IBVS + IK + smooth-step motor trajectory |
-| **Grasping** | Constraint-based (reliable in simulation) |
-| **Environment** | Two-table layout (pick + place) |
-| **ROS 2** | Joint state + camera bridge → RViz |
+- **PyBullet Simulation**: Franka Emika Panda arm operating in a tabletop pick-and-place environment.
+- **Image-Based Visual Servoing (IBVS)**: Closed-loop control that maps image-plane pixel errors directly to Cartesian velocities.
+- **Multi-Object Scenes**: Support for spawning multiple YCB objects simultaneously and picking them sequentially.
+- **Multiple Detectors**:
+  - `GT`: Ground-Truth detector using simulation state and world-to-pixel projection geometry.
+  - `Color`: HSV-based color segmentation detector.
+  - `GroundingDINO / SAM`: Zero-shot vision foundation models for open-vocabulary detection.
+- **Adaptive Grasping**: Dynamically adjusts grasp height based on the object's Z-coordinate to safely grasp both tall and flat objects without colliding.
+- **ROS 2 + RViz Integration**: Bridge to publish joint states and camera images for real-time visualization in RViz.
 
 ---
 
-## 🚀 Quick Start
+## Installation
 
-### Installation
+1. **Clone the repository:**
+   ```bash
+   git clone git@github.com:shrirag10/VisionTouch.git
+   cd VisionTouch
+   ```
 
+2. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **(Optional) Advanced Perception Models:**
+   For GroundingDINO and SAM detectors, download the pretrained weights into the `models/` directory.
+
+---
+
+## Usage
+
+### 1. Multi-Object Demo (Default)
+Spawns 3 random objects and picks them sequentially using Ground-Truth detection:
 ```bash
-cd VisionTouch
-python -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
+python3 scripts/demo.py --mode pick-place --detector gt
 ```
 
-### Pick-and-Place Demo
-
+### 2. Single Object Target
+Target a specific YCB object (e.g., `foam_brick`, `mustard_bottle`, `cracker_box`, `banana`, `power_drill`):
 ```bash
-# Full demo — cycles all 5 objects
-python scripts/demo.py --mode pick-place --detector gt
-
-# Specific object with GroundingDINO
-python scripts/demo.py --object mustard_bottle --mode pick-place --detector grounding
-
-# Hover only
-python scripts/demo.py --object foam_brick --mode hover
+python3 scripts/demo.py --mode pick-place --detector gt --object foam_brick
 ```
 
-### With RViz (requires ROS 2)
-
+### 3. Visual Servoing Only (Hover)
+Track and hover over an object without grasping:
 ```bash
-python scripts/run_with_rviz.py --mode pick-place --detector gt
+python3 scripts/demo.py --mode hover --detector gt --object banana
 ```
 
-### Evaluation
-
+### 4. ROS 2 RViz Visualization
+Launch the simulation alongside ROS 2 nodes for RViz visualization (requires ROS 2 Humble):
 ```bash
-python scripts/evaluate.py --trials 10 --detector gt --save-results results.json
+source /opt/ros/humble/setup.bash
+python3 scripts/run_with_rviz.py --mode pick-place --detector gt
 ```
 
 ---
 
-## 📁 Project Structure
+## Engineering Pitfalls & Technical Insights
 
-```
-VisionTouch/
-├── visiontouch/
-│   ├── simulation/
-│   │   ├── environment.py       # 240Hz PyBullet + two-table layout
-│   │   ├── camera.py            # Wrist-mounted camera
-│   │   └── objects.py           # YCB objects + material properties
-│   ├── perception/
-│   │   ├── detection.py         # Detection dataclass (shared interface)
-│   │   ├── grounding_detector.py  # GroundingDINO (zero-shot)
-│   │   ├── sam_detector.py      # SAM segmentation detector
-│   │   ├── backbone.py          # DINOv2 feature extractor
-│   │   ├── head.py              # Custom MLP head
-│   │   ├── detector.py          # DINOv2 + MLP detector
-│   │   ├── gt_detector.py       # Ground-truth segmentation
-│   │   └── transforms.py        # Image preprocessing
-│   ├── control/
-│   │   ├── controller.py        # Visual servoing controller
-│   │   ├── servoing.py          # IBVS implementation
-│   │   ├── kinematics.py        # IK solver
-│   │   ├── gripper.py           # Constraint-based grasping
-│   │   └── pick_place.py        # Pick-and-place state machine
-│   ├── ros/
-│   │   └── bridge.py            # ROS 2 JointState + Image publisher
-│   └── utils/
-├── scripts/
-│   ├── demo.py                  # Interactive demo (hover / pick-place)
-│   ├── evaluate.py              # System evaluation
-│   ├── run_with_rviz.py         # Launch with ROS 2 + RViz
-│   └── generate_dataset.py      # Synthetic data generation
-├── config/
-│   ├── default.yaml             # Config parameters
-│   └── visiontouch.rviz         # RViz configuration
-└── models/
-```
+During the development of the IBVS pick-and-place pipeline, we overcame several subtle challenges inherent in robotic vision and simulation. Here are the key pitfalls we resolved:
 
----
+### 1. Inverted IBVS Velocity Mapping (The "Fleeing Robot" bug)
+**The Pitfall:** The initial visual servoing controller mathematically mapped pixel errors to velocities using a standard convention, assuming $V_x \propto -E_x$ and $V_y \propto -E_y$. However, because the wrist camera points downwards (-Z world axis), its local X and Y axes are mirrored / rotated relative to the world frame. When the object was to the right of the image center, the computed velocity moved the robot further right, causing it to flee the object.
+**The Solution:** We corrected the velocity mapping to account for the downward-pointing camera frame. An object appearing below the center ($E_y < 0$) requires moving forward ($+X$ world), and an object to the right ($E_x > 0$) requires moving right ($-Y$ world).
 
-## 🔬 Technical Details
+### 2. The "Short Object Crunch" (Fixed Grasp Heights)
+**The Pitfall:** The pick-and-place sequence originally used a hardcoded Z-height for grasping (`0.44m`). While this worked for tall objects like the `mustard_bottle`, it caused the robot to ram its end-effector straight through shorter objects like the `foam_brick` or `banana`, resulting in severe physics glitches and failed grasps.
+**The Solution:** We implemented **adaptive grasp height calculation**. The system now queries the target object's true Z-coordinate and dynamically computes an end-effector target ($Z_{obj} + 0.10m$ finger offset) before executing the final descent.
 
-### Simulation Environment
+### 3. Wrist Camera FOV & Segmentation Blind Spots
+**The Pitfall:** Initially, multi-object scenes failed frequently. The default camera Field of View (FOV) was $60^\circ$. At the scan height ($0.22m$ above the table), this resulted in a tiny visible radius of $~0.13m$. Target objects naturally spawned at the edges of the table were completely invisible to the camera. Furthermore, PyBullet's built-in segmentation rendering occasionally dropped objects located near the periphery.
+**The Solution:**
+1. **Widened FOV:** Increased the camera FOV to $90^\circ$, nearly doubling the visible radius to $0.22m$ and covering the spawn region.
+2. **Projection Fallback Detector:** We rewrote the Ground-Truth detector. Instead of solely relying on PyBullet's buggy segmentation mask rendering, the detector now uses the camera's Column-Major View/Projection matrices to actively project the object's 3D world pose onto the 2D pixel plane. This guarantees a perfect 0-latency detection regardless of rendering artifacts.
 
-- **240 Hz** physics with 4 sub-steps and 20 solver iterations
-- **Two-table layout**: pick table (oak, front) + place table (walnut, right)
-- **Material properties**: lateral/rolling/spinning friction, restitution, contact stiffness/damping
-- Tables at z = 0.4m; objects spawn 5cm above pick table surface
+### 4. Teleporting Objects (Premature Constraint Creation)
+**The Pitfall:** Gripper grasping is handled via a point-to-point constraint in PyBullet. Originally, when `grasp()` was called, the constraint was created instantly, even if the end-effector was misaligned due to visual servoing parallax. This caused objects to violently "teleport" into the gripper fingers.
+**The Solution:** Added a strict Euclidean proximity check (threshold $0.25m$). The constraint is aggressively aborted if the gripper is not sufficiently close to the object's center of mass, preventing physics explosions.
 
-### Object Detection (4 options)
+### 5. False Convergence on 0-Confidence Detections
+**The Pitfall:** When an object temporarily left the frame, the detector would return `confidence = 0.0` but default the target pixel to the center of the image `(w/2, h/2)`. The visual servoing loop incorrectly interpreted this 0 error as "converged," prompting a premature blind descent into empty space.
+**The Solution:** The servoing loop now explicitly filters detections where `confidence < 0.01`, skipping velocity updates and preventing false convergence states.
 
-| Detector | Method | Training | Speed |
-|----------|--------|----------|-------|
-| GroundingDINO | Text-prompted zero-shot | None | ~100ms |
-| DINOv2 + MLP | Frozen ViT + trained head | Synthetic data | ~50ms |
-| SAM | Automatic segmentation | None | ~200ms |
-| Ground Truth | PyBullet segmentation mask | None | <1ms |
-
-### Visual Servoing (IBVS)
-
-```
-error = image_center - detection_center
-velocity = -λ · scale · error
-```
-EMA smoothing (α=0.3) for detection stability.
-
-### Pick-and-Place State Machine
-
-```
-APPROACH (IBVS) → DESCEND → GRASP → LIFT → MOVE → PLACE → DONE
-```
-
-Smooth motor-driven trajectories with joint-space smooth-step interpolation: `s(t) = t²(3 − 2t)`.
-
-### ROS 2 Bridge
-
-Publishes from a daemon thread (no ROS build system needed):
-- `/joint_states` (50 Hz) — arm + finger positions/velocities
-- `/visiontouch/camera/image_raw` (10 Hz) — wrist camera RGB
-
----
-
-## 🧱 YCB Objects
-
-| Object | Shape | Color | GroundingDINO Prompt |
-|--------|-------|-------|---------------------|
-| Mustard Bottle | Cylinder | 🟡 Yellow | "yellow bottle" |
-| Cracker Box | Box | 🔴 Red | "red box" |
-| Banana | Capsule | 🟡 Lemon | "yellow banana" |
-| Power Drill | Box | 🔵 Blue | "blue drill" |
-| Foam Brick | Box | 🟢 Green | "green brick" |
-
----
-
-## 👤 Author
-
-**Shriman Raghav Srinivasan**
-
-*Capstone Project: SR-CV-02 — Perception Engineer / Computer Vision Engineer*
-
-## 📄 License
-
-Academic and demonstration purposes.
+### 6. RViz Coordination
+**The Pitfall:** Launching ROS 2 nodes in parallel with a heavy GUI simulation caused race conditions where the TF tree would broadcast before PyBullet finished initializing the physics engine.
+**The Solution:** Staggered process spawning in `run_with_rviz.py` ensures the `robot_state_publisher` anchors to the `panda.urdf` securely before the PyBullet thread monopolizes the event loop.
