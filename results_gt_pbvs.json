@@ -1,0 +1,82 @@
+{
+  "timestamp": "2026-02-21T14:05:25.612901",
+  "detector": "ground_truth",
+  "trials_per_object": 1,
+  "overall_success_rate": 0.2,
+  "total_successes": 1,
+  "total_trials": 5,
+  "per_object": {
+    "mustard_bottle": {
+      "successes": 0,
+      "failures": 1,
+      "success_rate": 0.0
+    },
+    "cracker_box": {
+      "successes": 0,
+      "failures": 1,
+      "success_rate": 0.0
+    },
+    "banana": {
+      "successes": 0,
+      "failures": 1,
+      "success_rate": 0.0
+    },
+    "power_drill": {
+      "successes": 0,
+      "failures": 1,
+      "success_rate": 0.0
+    },
+    "foam_brick": {
+      "successes": 1,
+      "failures": 0,
+      "success_rate": 1.0
+    }
+  },
+  "detailed_results": [
+    {
+      "object": "mustard_bottle",
+      "trial": 1,
+      "success": false,
+      "iterations": 150,
+      "final_error": 265.5484889808262,
+      "detected_object": "mustard_bottle",
+      "duration": 11.998155355453491
+    },
+    {
+      "object": "cracker_box",
+      "trial": 1,
+      "success": false,
+      "iterations": 150,
+      "final_error": 338.3740533788015,
+      "detected_object": "cracker_box",
+      "duration": 10.735307931900024
+    },
+    {
+      "object": "banana",
+      "trial": 1,
+      "success": false,
+      "iterations": 150,
+      "final_error": Infinity,
+      "detected_object": "banana",
+      "duration": 12.082431077957153
+    },
+    {
+      "object": "power_drill",
+      "trial": 1,
+      "success": false,
+      "iterations": 150,
+      "final_error": Infinity,
+      "detected_object": "power_drill",
+      "duration": 12.089985609054565
+    },
+    {
+      "object": "foam_brick",
+      "trial": 1,
+      "success": true,
+      "iterations": 3,
+      "final_error": 49.92995093127971,
+      "detected_object": "foam_brick",
+      "duration": 0.2662465572357178
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python scripts/demo.py:*)",
+      "Bash(echo:*)",
+      "Bash(python3:*)",
+      "Bash(ls:*)",
+      "Bash(tee:*)",
+      "Bash(ffprobe:*)",
+      "Bash(for:*)",
+      "Bash(do echo -e \"\\\\n$f:\")",
+      "Bash(done)"
+    ]
+  }
+}

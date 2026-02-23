@@ -1,0 +1,69 @@
+# VisionTouch Configuration
+
+# Simulation settings
+simulation:
+  gui: true
+  timestep: 0.001  # 1000 Hz physics
+  gravity: -9.81
+
+# Camera settings (wrist-mounted)
+camera:
+  width: 640
+  height: 480
+  fov: 60
+  near: 0.01
+  far: 5.0
+  # Offset from end-effector (meters)
+  offset:
+    x: 0.0
+    y: 0.0
+    z: 0.05
+
+# Robot settings
+robot:
+  home_position: [0.0, -0.785, 0.0, -2.356, 0.0, 1.571, 0.785]
+  max_velocity: 0.5
+  position_gain: 0.03
+
+# Perception settings
+perception:
+  model: "facebook/dinov2-vits14"
+  input_size: 224
+  feature_dim: 384
+  num_classes: 5
+  checkpoint: "models/perception_head.pth"
+
+# Visual servoing settings
+servoing:
+  gain: 0.3  # Reduced gain for more stable convergence
+  convergence_threshold: 30  # pixels (relaxed for robustness)
+  max_iterations: 150
+  target_height: 0.3  # meters above object
+  velocity_limit: 0.08  # m/s (reduced for stability)
+
+# YCB Objects
+objects:
+  - name: "mustard_bottle"
+    class_id: 0
+  - name: "cracker_box"
+    class_id: 1
+  - name: "banana"
+    class_id: 2
+  - name: "power_drill"
+    class_id: 3
+  - name: "foam_brick"
+    class_id: 4
+
+# Training settings
+training:
+  batch_size: 32
+  learning_rate: 0.0001
+  epochs: 50
+  train_samples: 2000
+  val_samples: 500
+
+# Paths
+paths:
+  data_dir: "data"
+  models_dir: "models"
+  videos_dir: "videos"

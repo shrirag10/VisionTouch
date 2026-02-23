@@ -1,0 +1,261 @@
+{
+  "timestamp": "2026-02-08T19:48:33.312958",
+  "trials_per_object": 5,
+  "overall_success_rate": 0.44,
+  "total_successes": 11,
+  "total_trials": 25,
+  "per_object": {
+    "mustard_bottle": {
+      "successes": 1,
+      "failures": 4,
+      "success_rate": 0.2
+    },
+    "cracker_box": {
+      "successes": 3,
+      "failures": 2,
+      "success_rate": 0.6
+    },
+    "banana": {
+      "successes": 3,
+      "failures": 2,
+      "success_rate": 0.6
+    },
+    "power_drill": {
+      "successes": 4,
+      "failures": 1,
+      "success_rate": 0.8
+    },
+    "foam_brick": {
+      "successes": 0,
+      "failures": 5,
+      "success_rate": 0.0
+    }
+  },
+  "detailed_results": [
+    {
+      "object": "mustard_bottle",
+      "trial": 1,
+      "success": false,
+      "iterations": 150,
+      "final_error": 222.64321233758733,
+      "detected_object": "unknown",
+      "duration": 203.35157704353333
+    },
+    {
+      "object": "mustard_bottle",
+      "trial": 2,
+      "success": false,
+      "iterations": 150,
+      "final_error": 233.80333616097099,
+      "detected_object": "unknown",
+      "duration": 204.310697555542
+    },
+    {
+      "object": "mustard_bottle",
+      "trial": 3,
+      "success": false,
+      "iterations": 150,
+      "final_error": 227.86180022109892,
+      "detected_object": "unknown",
+      "duration": 204.9679250717163
+    },
+    {
+      "object": "mustard_bottle",
+      "trial": 4,
+      "success": false,
+      "iterations": 150,
+      "final_error": 248.7267577081324,
+      "detected_object": "unknown",
+      "duration": 206.02365517616272
+    },
+    {
+      "object": "mustard_bottle",
+      "trial": 5,
+      "success": true,
+      "iterations": 10,
+      "final_error": 75.4254598925323,
+      "detected_object": "unknown",
+      "duration": 13.76574158668518
+    },
+    {
+      "object": "cracker_box",
+      "trial": 1,
+      "success": false,
+      "iterations": 150,
+      "final_error": 240.15411718311222,
+      "detected_object": "unknown",
+      "duration": 202.8644073009491
+    },
+    {
+      "object": "cracker_box",
+      "trial": 2,
+      "success": true,
+      "iterations": 5,
+      "final_error": 52.009614495783374,
+      "detected_object": "unknown",
+      "duration": 6.834368467330933
+    },
+    {
+      "object": "cracker_box",
+      "trial": 3,
+      "success": true,
+      "iterations": 29,
+      "final_error": 65.96969000988257,
+      "detected_object": "unknown",
+      "duration": 39.529738903045654
+    },
+    {
+      "object": "cracker_box",
+      "trial": 4,
+      "success": true,
+      "iterations": 5,
+      "final_error": 64.88451279003334,
+      "detected_object": "unknown",
+      "duration": 7.093319892883301
+    },
+    {
+      "object": "cracker_box",
+      "trial": 5,
+      "success": false,
+      "iterations": 150,
+      "final_error": 232.44139046219803,
+      "detected_object": "unknown",
+      "duration": 210.41039490699768
+    },
+    {
+      "object": "banana",
+      "trial": 1,
+      "success": true,
+      "iterations": 4,
+      "final_error": 33.24154027718932,
+      "detected_object": "unknown",
+      "duration": 5.774908781051636
+    },
+    {
+      "object": "banana",
+      "trial": 2,
+      "success": true,
+      "iterations": 3,
+      "final_error": 28.071337695236398,
+      "detected_object": "unknown",
+      "duration": 4.2621612548828125
+    },
+    {
+      "object": "banana",
+      "trial": 3,
+      "success": false,
+      "iterations": 150,
+      "final_error": 231.14713928578047,
+      "detected_object": "unknown",
+      "duration": 208.61550951004028
+    },
+    {
+      "object": "banana",
+      "trial": 4,
+      "success": true,
+      "iterations": 5,
+      "final_error": 37.8549864614954,
+      "detected_object": "unknown",
+      "duration": 6.878109455108643
+    },
+    {
+      "object": "banana",
+      "trial": 5,
+      "success": false,
+      "iterations": 150,
+      "final_error": 265.1886121235224,
+      "detected_object": "unknown",
+      "duration": 202.90909790992737
+    },
+    {
+      "object": "power_drill",
+      "trial": 1,
+      "success": true,
+      "iterations": 6,
+      "final_error": 74.63243262818116,
+      "detected_object": "unknown",
+      "duration": 8.161781549453735
+    },
+    {
+      "object": "power_drill",
+      "trial": 2,
+      "success": true,
+      "iterations": 3,
+      "final_error": 61.032778078668514,
+      "detected_object": "unknown",
+      "duration": 4.078249216079712
+    },
+    {
+      "object": "power_drill",
+      "trial": 3,
+      "success": true,
+      "iterations": 3,
+      "final_error": 53.85164807134504,
+      "detected_object": "unknown",
+      "duration": 4.0734241008758545
+    },
+    {
+      "object": "power_drill",
+      "trial": 4,
+      "success": true,
+      "iterations": 2,
+      "final_error": 66.84309986827361,
+      "detected_object": "unknown",
+      "duration": 2.72735857963562
+    },
+    {
+      "object": "power_drill",
+      "trial": 5,
+      "success": false,
+      "iterations": 150,
+      "final_error": 265.33940529065785,
+      "detected_object": "unknown",
+      "duration": 202.7143189907074
+    },
+    {
+      "object": "foam_brick",
+      "trial": 1,
+      "success": false,
+      "iterations": 150,
+      "final_error": 248.7267577081324,
+      "detected_object": "unknown",
+      "duration": 206.65773034095764
+    },
+    {
+      "object": "foam_brick",
+      "trial": 2,
+      "success": false,
+      "iterations": 150,
+      "final_error": 233.80333616097099,
+      "detected_object": "unknown",
+      "duration": 204.96351623535156
+    },
+    {
+      "object": "foam_brick",
+      "trial": 3,
+      "success": false,
+      "iterations": 150,
+      "final_error": 229.36651891677653,
+      "detected_object": "unknown",
+      "duration": 205.3697009086609
+    },
+    {
+      "object": "foam_brick",
+      "trial": 4,
+      "success": false,
+      "iterations": 150,
+      "final_error": 248.7267577081324,
+      "detected_object": "unknown",
+      "duration": 206.2305006980896
+    },
+    {
+      "object": "foam_brick",
+      "trial": 5,
+      "success": false,
+      "iterations": 150,
+      "final_error": 233.80333616097099,
+      "detected_object": "unknown",
+      "duration": 204.0372335910797
+    }
+  ]
+}
